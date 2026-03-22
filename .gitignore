@@ -1,0 +1,26 @@
+#git ignore file for Lego Manual project
+
+# documentation files
+*.pdf
+*.docx
+*.xlsx
+*.pptx
+# build files
+/build/
+/dist/
+/__pycache__/
+# node modules
+/node_modules/
+# log files
+*.log
+# temporary files
+*.tmp
+*.bak
+# IDE files
+.idea/
+.vscode/
+# OS files.DS_Store
+Thumbs.db   
+# other files to ignore
+*.env
+*.DS_Store
