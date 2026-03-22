@@ -149,6 +149,8 @@ def get_manual_urls(product_code: str, api_key: str, debug: bool = False) -> lis
 def download_pdf(url: str, dest_path: Path) -> bool:
     """Download a single PDF. Returns True on success."""
     try:
+        if not url.startswith(('https://', 'http://')):
+            raise ValueError(f"Invalid URL scheme: {url}")
         with requests.get(url, headers=HEADERS, stream=True, timeout=30) as r:
             r.raise_for_status()
             dest_path.parent.mkdir(parents=True, exist_ok=True)
@@ -156,7 +158,7 @@ def download_pdf(url: str, dest_path: Path) -> bool:
                 for chunk in r.iter_content(chunk_size=8192):
                     f.write(chunk)
         return True
-    except requests.RequestException as exc:
+    except (requests.RequestException, ValueError) as exc:
         print(f"  [error] Failed to download {url}: {exc}")
         return False
 
